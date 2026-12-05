@@ -1,0 +1,37 @@
+
+# Core utilities
+python-dotenv
+pydantic-settings
+pandas
+
+# Document processing
+pypdf
+python-docx
+openpyxl
+python-multipart
+
+# LangChain and RAG
+langchain
+langchain-community
+langchain-ollama
+langchain-chroma
+langchain-text-splitters
+chromadb
+
+# Agentic AI
+langgraph
+
+# Backend
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# Frontend
+streamlit
+
+# Testing
+pytest
+httpx
