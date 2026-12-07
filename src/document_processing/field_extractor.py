@@ -11,11 +11,16 @@ def extract_fields_from_text(text: str) -> dict:
 
     patterns = {
         "document_number": r"(?:PO|Invoice|GRN)\s*(?:Number|No\.?)\s*:\s*([A-Z0-9-]+)",
-        "supplier": r"Supplier\s*:\s*([^|\n]+)",
-        "product": r"Product\s*:\s*([^|\n]+)",
-        "quantity": r"(?:Ordered\s+)?Quan(?:ti|Ɵ)ty\s*:\s*([\d,]+)",
-        "unit_price": r"Unit\s+Price\s*:\s*[₹Rs. ]*([\d,]+)",
-        "total_amount": r"Total\s+Amount\s*:\s*[₹Rs. ]*([\d,]+)"
+
+        "supplier": r"(?:Supplier|Vendor(?:\s+Name)?)\s*:\s*([^|\n]+)",
+
+        "product": r"(?:Product|Item\s+Description)\s*:\s*([^|\n]+)",
+
+        "quantity": r"(?:(?:Ordered)\s+)?(?:Quan(?:ti|Ɵ)ty|Qty)\s*:\s*([\d,]+)",
+
+        "unit_price": r"(?:Unit\s+Price|Rate)\s*:\s*(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d+)?)",
+
+        "total_amount": r"(?:Total\s+Amount|Amount)\s*:\s*(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d+)?)"
     }
 
     extracted_data = {}
