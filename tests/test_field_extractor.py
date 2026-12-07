@@ -70,3 +70,48 @@ Product: Office Chairs"""
 
     assert record["document_number"] == "PO-1001"
     assert record["supplier"] == "ABC Supplies"
+
+def test_extract_alternative_invoice_labels():
+    text = """Invoice Number: INV-1001
+Vendor Name: ABC Supplies
+Item Description: Office Chairs
+Qty: 10
+Rate: 4000
+Amount: 40000"""
+
+    record = extract_fields_from_text(text)
+
+    assert record["document_number"] == "INV-1001"
+    assert record["supplier"] == "ABC Supplies"
+    assert record["product"] == "Office Chairs"
+    assert record["quantity"] == "10"
+    assert record["unit_price"] == "4000"
+    assert record["total_amount"] == "40000"
+
+
+def test_extract_decimal_financial_amounts():
+    text = """Invoice Number: INV-1002
+Supplier: ABC Supplies
+Product: Office Chairs
+Quantity: 10
+Unit Price: 5000.75
+Total Amount: 50007.50"""
+
+    record = extract_fields_from_text(text)
+
+    assert record["unit_price"] == "5000.75"
+    assert record["total_amount"] == "50007.50"
+
+
+def test_extract_financial_amounts_with_currency():
+    text = """Invoice Number: INV-1003
+Supplier: ABC Supplies
+Product: Office Chairs
+Quantity: 10
+Unit Price: Rs. 5,000.75
+Total Amount: ₹50,007.50"""
+
+    record = extract_fields_from_text(text)
+
+    assert record["unit_price"] == "5,000.75"
+    assert record["total_amount"] == "50,007.50"
