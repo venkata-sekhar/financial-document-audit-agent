@@ -1,0 +1,29 @@
+# Financial Invoice Payment Policy
+
+## 1. Invoice and Purchase Order Matching
+
+Every supplier invoice must be verified against the corresponding Purchase Order (PO) and Goods Receipt Note (GRN) before payment approval.
+
+The invoice quantity must not exceed the quantity of goods successfully received and verified by the receiving department.
+
+## 2. Shortage of Goods
+
+If the invoiced quantity is greater than the received quantity, the invoice must be flagged as an exception.
+
+The finance team must not approve payment for the unreceived quantity until the discrepancy is investigated and resolved.
+
+The receiving department must verify the shortage and communicate the findings to the procurement team.
+
+## 3. Supplier Discrepancy Resolution
+
+The procurement team must contact the supplier to investigate quantity mismatches.
+
+The supplier may be requested to deliver the missing goods or issue a credit note for the unreceived quantity.
+
+The finance team must verify the corrected invoice or credit note before approving payment.
+
+## 4. Payment Approval
+
+Payment can be approved only after the invoice, purchase order and goods receipt records have been reconciled.
+
+All unresolved discrepancies must remain pending for human review and approval.
