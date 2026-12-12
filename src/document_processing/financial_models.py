@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 
 class FinancialRecord(BaseModel):
     """
-    Structured representation of a financial document record.
+    Structured representation of a PO or Invoice record.
     """
 
     document_number: str = Field(min_length=1)
@@ -49,6 +49,26 @@ class FinancialRecord(BaseModel):
     @property
     def expected_total(self) -> Decimal:
         """
-        Calculate the expected total using quantity and unit price.
+        Calculate expected total using quantity and unit price.
         """
         return self.quantity * self.unit_price
+
+
+class GoodsReceiptRecord(BaseModel):
+    """
+    Structured representation of a Goods Receipt Note.
+    """
+
+    document_number: str = Field(min_length=1)
+    supplier: str = Field(min_length=1)
+    product: str = Field(min_length=1)
+
+    quantity: int = Field(gt=0)
+
+    @field_validator("quantity", mode="before")
+    @classmethod
+    def clean_quantity(cls, value):
+        if isinstance(value, str):
+            value = value.replace(",", "").strip()
+
+        return int(value)

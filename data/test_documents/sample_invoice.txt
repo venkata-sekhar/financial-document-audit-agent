@@ -1,0 +1,13 @@
+Invoice Number: INV-1001
+
+Supplier: ABC Supplies
+
+Product: Office Chairs
+
+Quantity: 100
+
+Unit Price: 4000
+
+Total Amount: 400000
+
+Purchase Order Reference: PO-1001
