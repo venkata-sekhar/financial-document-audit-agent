@@ -1,0 +1,12 @@
+
+GRN Number: GRN-1001
+
+Supplier: ABC Supplies
+
+Product: Office Chairs
+
+Quantity: 90
+
+Received By: Receiving Department
+
+Purchase Order Reference: PO-1001

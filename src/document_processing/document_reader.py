@@ -6,6 +6,15 @@ from src.document_processing.excel_reader import extract_data_from_excel
 from src.document_processing.docx_reader import extract_text_from_docx
 from src.document_processing.text_normalizer import normalize_text
 
+
+def extract_text_from_txt(file_path: str) -> str:
+    """
+    Read text from a plain text file.
+    """
+
+    return Path(file_path).read_text(encoding="utf-8")
+
+
 def read_document(file_path: str):
     """
     Automatically select the correct reader
@@ -28,10 +37,15 @@ def read_document(file_path: str):
     elif extension == ".docx":
         return extract_text_from_docx(file_path)
 
+    elif extension == ".txt":
+        return extract_text_from_txt(file_path)
+
     else:
         raise ValueError(
             f"Unsupported document format: {extension}"
         )
+
+
 def read_document_as_text(file_path: str) -> str:
     """
     Read any supported financial document
@@ -40,7 +54,7 @@ def read_document_as_text(file_path: str) -> str:
 
     data = read_document(file_path)
 
-    # PDF and DOCX already return strings
+    # PDF, DOCX and TXT return strings
     if isinstance(data, str):
         text = data
 
